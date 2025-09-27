@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sales Agent for Recruitment Agencies</title>
+    <style>
+        /** @import must precede all other statements */
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+        :root {
+            --background: 0 0% 98%;
+            --foreground: 222 84% 5%;
+            --card: 0 0% 100%;
+            --card-foreground: 222 84% 5%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 222 84% 5%;
+            --primary: 222 47% 11%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 210 40% 96%;
+            --secondary-foreground: 222 47% 11%;
+            --muted: 210 40% 96%;
+            --muted-foreground: 215 16% 47%;
+            --accent: 46 65% 52%;
+            --accent-foreground: 222 47% 11%;
+            --cta: 16 100% 60%;
+            --cta-foreground: 0 0% 100%;
+            --success: 160 84% 38%;
+            --success-foreground: 0 0% 100%;
+            --destructive: 0 84% 60%;
+            --destructive-foreground: 0 0% 100%;
+            --border: 214 32% 91%;
+            --input: 214 32% 91%;
+            --ring: 222 84% 5%;
+            --radius: 0.75rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-size: 18px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        *, ::before, ::after {
+            border-color: hsl(var(--border));
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="sticky top-0 z-40 border-b bg-white/80 backdrop-blur">
+        <div style="max-width: 1280px; margin: auto; padding: 0 1rem;" class="flex items-center justify-between h-16">
+            <a href="#" class="flex items-center gap-3">
+                <div class="h-9 w-9 rounded bg-primary flex items-center justify-center text-white font-bold">SA</div>
+                <div class="leading-tight">
+                    <div class="font-extrabold text-[18px]">SignalsAPI</div>
+                    <div class="text-xs text-muted-foreground flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-accent"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        5.0 on G2
+                    </div>
+                </div>
+            </a>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" aria-label="Open menu" class="h-10 w-10 grid place-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <nav class="hidden md:flex md:items-center gap-6 md:gap-8 text-[16px]">
+                <a href="#proof" class="hover:text-primary">How it works</a>
+                <a href="#comparison" class="hover:text-primary">Why it wins</a>
+                <a href="#pricing" class="hover:text-primary">Pricing</a>
+                <a href="#testimonials" class="hover:text-primary">Testimonials</a>
+                <a href="#faq" class="hover:text-primary">FAQ</a>
+                <button id="header-cta-btn" class="bg-cta text-cta-foreground h-11 px-6 rounded-md md:ml-2 hover:bg-cta/90">
+                    Get My AI Agent
+                </button>
+            </nav>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white">
+            <div style="max-width: 1280px; margin: auto; padding: 0 1rem;" class="py-6">
+                <nav class="flex flex-col gap-6 text-[16px]">
+                    <a href="#proof" class="hover:text-primary">How it works</a>
+                    <a href="#comparison" class="hover:text-primary">Why it wins</a>
+                    <a href="#pricing" class="hover:text-primary">Pricing</a>
+                    <a href="#testimonials" class="hover:text-primary">Testimonials</a>
+                    <a href="#faq" class="hover:text-primary">FAQ</a>
+                    <button id="mobile-header-cta-btn" class="bg-cta text-cta-foreground h-11 px-6 rounded-md hover:bg-cta/90">
+                        Get My AI Agent
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div id="root">
+        <main>
+            <section class="py-20 md:py-[120px] bg-background md:max-h-[500px]" aria-labelledby="hero-heading">
+                <div class="grid md:grid-cols-12 gap-10 items-center" style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="md:col-span-7">
+                        <h1 id="hero-heading" class="text-[48px] leading-[1.1] font-extrabold text-primary max-w-[16ch]">
+                            AI Sales Agent for Recruitment Agencies
+                        </h1>
+                        <p class="mt-6 text-2xl text-muted-foreground max-w-[36ch]">
+                            Finds companies actively hiring in your niche and books qualified meetings
+                        </p>
+                        <p class="mt-4 text-[16px] text-muted-foreground max-w-[52ch]">
+                            Join the recruitment agencies already using AI agents to 3x their pipeline - without hiring more staff.
+                        </p>
+                        <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <button id="hero-cta-btn" class="bg-cta text-cta-foreground hover:bg-cta/90 rounded-md font-semibold h-[65px] px-8 w-full sm:w-[320px] text-[18px]">
+                                Get My AI Agent
+                            </button>
+                            <div class="text-[16px] text-muted-foreground flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 text-success"><path d="M20 6 9 17l-5-5"/></svg>
+                                100% Risk-Free: We don't bill until your AI agent is booking qualified meetings
+                            </div>
+                        </div>
+                        <div class="mt-6 text-sm text-muted-foreground">
+                            <span class="font-semibold text-primary">Client result:</span> 30+ qualified meetings per month (James R., Managing Director)
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 flex justify-center md:justify-end">
+                        <div class="relative w-full max-w-[520px]">
+                            <div class="rounded-xl border bg-white p-4 shadow-lg">
+                                <div class="flex items-center justify-between">
+                                    <div class="font-semibold text-primary">Live Activity</div>
+                                    <div class="text-xs text-muted-foreground flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-success"><path d="M2.5 2.5h3l4 4 4-4 4 4 4-4h3.5"/></svg>
+                                        +18% week
+                                    </div>
+                                </div>
+                                <div class="mt-4 grid gap-3">
+                                    <div class="flex items-start gap-3 p-3 rounded-lg border bg-white shadow-sm">
+                                        <div class="h-9 w-9 rounded-md bg-secondary grid place-items-center text-primary">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                        </div>
+                                        <div class="text-sm">
+                                            <div class="font-semibold">New job alert: Product Manager</div>
+                                            <div class="text-muted-foreground">Acme Corp • London • Tech</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3 p-3 rounded-lg border bg-white shadow-sm">
+                                        <div class="h-9 w-9 rounded-md bg-secondary grid place-items-center text-primary">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                        </div>
+                                        <div class="text-sm">
+                                            <div class="font-semibold">LinkedIn outreach sent</div>
+                                            <div class="text-muted-foreground">To: Hiring Manager @ Finova</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3 p-3 rounded-lg border bg-white shadow-sm">
+                                        <div class="h-9 w-9 rounded-md bg-secondary grid place-items-center text-primary">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                                        </div>
+                                        <div class="text-sm">
+                                            <div class="font-semibold">Meeting booked</div>
+                                            <div class="text-muted-foreground">Tue 10:30 • VP Engineering @ Luma</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute -bottom-8 -left-8 w-40 h-24 rounded-xl bg-gradient-to-tr from-success/15 to-success/5 border border-success/20"></div>
+                            <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-cta/10 border border-cta/30"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="comparison" class="py-20 md:py-[120px]">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="text-center max-w-[60ch] mx-auto">
+                        <p class="text-[24px] font-medium">The recruitment industry is splitting into two groups: agencies using AI agents to scale effortlessly, and agencies still burning through junior BDR hires. Which side do you want to be on in 12 months?</p>
+                    </div>
+                    <div class="mt-12 grid md:grid-cols-2 gap-6">
+                        <div class="rounded-xl border bg-red-50/70 p-6">
+                            <div class="text-[24px] font-bold text-red-700 mb-4">Traditional Approach</div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Hire, train, manage junior BDRs</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Growth means more headcount</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Business development stops at 5pm</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Human limitations and turnover</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">£65K per hire + management time</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Random cold calling</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-red-600"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                                    <span class="text-lg">Hit-or-miss results</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="rounded-xl border bg-green-50/70 p-6">
+                            <div class="text-[24px] font-bold text-green-800 mb-4">Your AI Agent</div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">AI agent works from day one</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">Growth means more AI capacity</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">Your agent works 24/7</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">AI gets smarter every interaction</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">£700/month, zero management</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">Targets companies actively hiring</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 mt-0.5 text-success"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    <span class="text-lg">Predictable, measurable outcomes</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="proof" class="py-20 md:py-[120px] bg-white">
+                <div class="space-y-16" style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="rounded-xl border bg-white p-4 shadow-sm">
+                            <div class="text-sm text-muted-foreground">Real-time Monitoring</div>
+                            <div class="mt-3 grid gap-2">
+                                <div class="p-3 border rounded-lg flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium">Luma • Senior Backend Engineer</div>
+                                        <div class="text-xs text-muted-foreground">New job post • London</div>
+                                    </div>
+                                    <span class="text-xs rounded-full px-2 py-1 bg-success/10 text-success border border-success/20">signal</span>
+                                </div>
+                                <div class="p-3 border rounded-lg flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium">Finova • Product Designer</div>
+                                        <div class="text-xs text-muted-foreground">Team expansion • Remote</div>
+                                    </div>
+                                    <span class="text-xs rounded-full px-2 py-1 bg-success/10 text-success border border-success/20">signal</span>
+                                </div>
+                                <div class="p-3 border rounded-lg flex items-center justify-between">
+                                    <div>
+                                        <div class="font-medium">Acme • Head of Data</div>
+                                        <div class="text-xs text-muted-foreground">Series B funding • Hiring now</div>
+                                    </div>
+                                    <span class="text-xs rounded-full px-2 py-1 bg-success/10 text-success border border-success/20">signal</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-[24px] font-bold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Agent Spots Opportunities You'd Miss</h3>
+                            <p class="mt-4 text-lg text-muted-foreground">While you're running the business, your AI agent continuously monitors your target companies for hiring signals - new job posts, team expansions, funding announcements. Works 24/7 across multiple data sources.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div>
+                            <h3 class="text-[24px] font-bold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Reaches the Right People</h3>
+                            <p class="mt-4 text-lg text-muted-foreground">No more messages getting stuck with HR. Your agent identifies and connects directly with the hiring managers, department heads, and executives who actually make placement decisions. Bypasses gatekeepers every time.</p>
+                        </div>
+                        <div class="rounded-xl border bg-white p-4 shadow-sm">
+                            <div class="text-sm text-muted-foreground">LinkedIn Outreach</div>
+                            <div class="mt-3 space-y-3">
+                                <div class="max-w-[85%] rounded-2xl bg-secondary p-3">
+                                    <div class="text-sm">
+                                        Hi Sarah — noticed you're scaling the data team at Luma. We recently placed two principal engineers for a similar team. Would a quick intro call help?
+                                    </div>
+                                </div>
+                                <div class="ml-auto max-w-[85%] rounded-2xl bg-primary text-white p-3">
+                                    <div class="text-sm">Available Tue 10:30 or Wed 14:00. Which works?</div>
+                                </div>
+                                <div class="max-w-[85%] rounded-2xl bg-secondary p-3">
+                                    <div class="text-sm">Let's do Tue 10:30. Here's my email for the invite.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-10 items-center">
+                        <div class="rounded-xl border bg-white p-4 shadow-sm">
+                            <div class="text-sm text-muted-foreground">Calendar</div>
+                            <div class="mt-3 grid grid-cols-7 gap-2 text-center">
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="h-16 border rounded-md bg-secondary"></div>
+                                <div class="col-span-3 h-16 rounded-md bg-success/20 border border-success/30 text-success grid place-items-center font-medium">
+                                    Tue 10:30 • Luma
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-[24px] font-bold flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-primary"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg> Books the Meetings</h3>
+                            <p class="mt-4 text-lg text-muted-foreground">Handles the back-and-forth to get qualified prospects on your calendar. You show up to meetings with companies that have real needs and approved budgets. Your calendar fills while you sleep.</p>
+                        </div>
+                    </div>
+                    <figure class="max-w-[70ch] mx-auto text-center">
+                        <blockquote class="text-xl font-medium">“While competitors are struggling to hire good BDRs, our AI agent is booking 30+ qualified meetings per month.”</blockquote>
+                        <figcaption class="mt-2 text-sm text-muted-foreground">— James R., Managing Director</figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section class="py-20 md:py-[120px] bg-background">
+                <div class="space-y-10" style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-[24px] font-bold">Revenue Multipliers</h3>
+                            <div class="mt-6 space-y-4">
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">Your BDRs stop at 5pm</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Agent works 24/7</div>
+                                </div>
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">Random cold calling</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Targets active hiring signals</div>
+                                </div>
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">£65K per hire + turnover</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Infinite scale at £700/month</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-[24px] font-bold">Operational Advantages</h3>
+                            <div class="mt-6 space-y-4">
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">BDRs forget follow-ups</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Remembers every interaction</div>
+                                </div>
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">Manual scheduling back-and-forth</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Books meetings automatically</div>
+                                </div>
+                                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-4 border rounded-lg bg-white">
+                                    <div class="text-red-700">Inconsistent messaging</div>
+                                    <div class="text-muted-foreground">→</div>
+                                    <div class="text-success font-semibold">Learns your best placements</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-xl border bg-accent/10 p-6 text-center">
+                        <p class="text-xl font-medium">“It's like having the best BDR you've ever hired, but it never gets tired, never forgets, and gets better every day.”</p>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20 md:py-[120px] bg-white">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="grid md:grid-cols-[1fr_1fr] gap-10 items-start">
+                        <div>
+                            <div class="space-y-6 relative">
+                                <div class="h-2 rounded-full bg-gradient-to-r from-success via-cta to-red-500"></div>
+                                <div class="grid gap-8">
+                                    <div class="flex items-center justify-between">
+                                        <div class="font-semibold">TODAY: First 5% of agencies (You can be here)</div>
+                                        <span class="text-xs rounded-full px-2 py-1 bg-primary text-white">You are here</span>
+                                    </div>
+                                    <div class="text-muted-foreground">↓ (3 months)</div>
+                                    <div class="font-semibold">EARLY MAJORITY: Next 20% adopt AI agents</div>
+                                    <div class="text-muted-foreground">↓ (6 months)</div>
+                                    <div class="font-semibold">LATE MAJORITY: AI becomes table stakes</div>
+                                    <div class="text-muted-foreground">↓ (12 months)</div>
+                                    <div class="font-semibold text-red-600">TOO LATE: Competitive advantage disappears</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-lg">Right now: Most agencies are still figuring out AI. You can be the first in your market with a working AI agent.</p>
+                            <p class="mt-4 text-muted-foreground">Early adopters get the best prospects before the market gets saturated.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="testimonials" class="py-20 md:py-[120px]">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="flex items-center gap-2 text-accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="font-semibold">5.0 on G2</span>
+                    </div>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-x-auto snap-x snap-mandatory md:overflow-visible">
+                        <figure class="snap-start rounded-xl border bg-white p-6 shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3" alt="Sarah M. headshot" class="h-12 w-12 rounded-full object-cover" />
+                                <div>
+                                    <div class="font-semibold">Sarah M.</div>
+                                    <div class="text-sm text-muted-foreground">CEO of 15-person agency</div>
+                                </div>
+                            </div>
+                            <blockquote class="mt-4 text-lg">“We're one of the first agencies in our market with an AI agent. The competitive advantage is huge.”</blockquote>
+                        </figure>
+                        <figure class="snap-start rounded-xl border bg-white p-6 shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3" alt="James R. headshot" class="h-12 w-12 rounded-full object-cover" />
+                                <div>
+                                    <div class="font-semibold">James R.</div>
+                                    <div class="text-sm text-muted-foreground">Managing Director</div>
+                                </div>
+                            </div>
+                            <blockquote class="mt-4 text-lg">“While competitors are struggling to hire good BDRs, our AI agent is booking 30+ qualified meetings per month.”</blockquote>
+                        </figure>
+                        <figure class="snap-start rounded-xl border bg-white p-6 shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3" alt="Lisa K. headshot" class="h-12 w-12 rounded-full object-cover" />
+                                <div>
+                                    <div class="font-semibold">Lisa K.</div>
+                                    <div class="text-sm text-muted-foreground">Agency Owner</div>
+                                </div>
+                            </div>
+                            <blockquote class="mt-4 text-lg">“I tell other agency owners: get your AI agent before your competition does.”</blockquote>
+                        </figure>
+                        <figure class="snap-start rounded-xl border bg-white p-6 shadow-sm">
+                            <div class="flex items-center gap-4">
+                                <img src="https://images.unsplash.com/photo-1548946526-f69e2424cf45?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3" alt="Mark T. headshot" class="h-12 w-12 rounded-full object-cover" />
+                                <div>
+                                    <div class="font-semibold">Mark T.</div>
+                                    <div class="text-sm text-muted-foreground">CEO of 12-person agency</div>
+                                </div>
+                            </div>
+                            <blockquote class="mt-4 text-lg">“It's like having the best BDR on steroids - but it never gets tired, never forgets anything, and learns from every single interaction.”</blockquote>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+            <section class="py-20 md:py-[120px] bg-white">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="relative rounded-2xl border-4 border-accent/50 bg-accent/5 p-8">
+                        <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white px-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-20 w-20 text-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <div class="mt-6 text-center">
+                            <h3 class="text-3xl font-extrabold">We Perfect Your Results Before Billing Begins</h3>
+                            <p class="mt-4 text-lg text-muted-foreground max-w-[80ch] mx-auto">
+                                Here's our ironclad commitment: We'll work with you for up to 90 days, fine-tuning your AI agent based on your placement specialties and ideal client profiles until it's consistently booking meetings with companies that need your candidates.
+                            </p>
+                            <div class="mt-6 grid md:grid-cols-3 gap-6 text-left">
+                                <div class="p-4 rounded-lg border bg-white">
+                                    <div class="font-semibold">Billing only starts once results are real</div>
+                                    <p class="text-sm text-muted-foreground mt-2">We begin billing only after your AI agent is delivering high-quality placement opportunities.</p>
+                                </div>
+                                <div class="p-4 rounded-lg border bg-white">
+                                    <div class="font-semibold">Strategic conversations, not cold calls</div>
+                                    <p class="text-sm text-muted-foreground mt-2">When your agent contacts companies actively building teams in your specialty areas, the conversations are completely different.</p>
+                                </div>
+                                <div class="p-4 rounded-lg border bg-white">
+                                    <div class="font-semibold">What we need from you</div>
+                                    <p class="text-sm text-muted-foreground mt-2">Just 15 minutes weekly to share feedback on meeting quality.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="pricing" class="py-20 md:py-[120px]">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="grid md:grid-cols-2 gap-8 items-start">
+                        <div class="rounded-xl border bg-white p-6">
+                            <div class="text-xl font-bold mb-2">Traditional BDR Hiring Cost:</div>
+                            <ul class="space-y-2 text-lg">
+                                <li>£65,000 salary</li>
+                                <li>£15,000 recruitment fees</li>
+                                <li>Management time overhead</li>
+                            </ul>
+                            <div class="mt-4 text-2xl font-extrabold">= £80,000+ annually (and they might quit)</div>
+                        </div>
+                        <div class="rounded-xl border bg-white p-6">
+                            <div class="text-xl font-bold mb-2">Your AI Agent Investment:</div>
+                            <div class="text-4xl font-extrabold">£700/month - Everything Included</div>
+                            <p class="mt-3 text-muted-foreground">Get your own dedicated AI agent that works around the clock to fill your calendar with qualified prospects. No hidden fees, no tiers, no long-term contracts.</p>
+                            <ul class="mt-4 space-y-2">
+                                <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Your senior consultants stop wasting time on cold prospecting</span></li>
+                                <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Predictable pipeline of qualified opportunities</span></li>
+                                <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>No more hiring/training/managing junior BDRs</span></li>
+                                <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Better meetings with companies that actually have budgets</span></li>
+                                <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Scale your business development without scaling headcount</span></li>
+                            </ul>
+                            <p class="mt-4 text-sm text-muted-foreground">No setup fees. No long-term contracts. Cancel anytime.</p>
+                            <button id="pricing-cta-btn" class="mt-6 bg-cta text-cta-foreground hover:bg-cta/90 h-[65px] w-full md:w-[320px] text-[18px]">
+                                Get My AI Agent
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="faq" class="py-20 md:py-[120px] bg-white">
+                <div style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <div class="space-y-6">
+                        <div class="flex flex-col gap-3">
+                            <div class="self-start rounded-2xl rounded-bl-sm bg-secondary p-4 text-lg max-w-[800px]">“Is This Just Hype or Real Business Impact?”</div>
+                            <div class="self-end rounded-2xl rounded-br-sm bg-primary text-white p-4 text-lg max-w-[800px]">Real impact. While everyone's talking about AI agents, most are still concepts or demos. This is a fully working AI agent specifically trained for recruitment business development. The agencies getting AI agents now will dominate their markets before competitors even understand what's happening.</div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="self-start rounded-2xl rounded-bl-sm bg-secondary p-4 text-lg max-w-[800px]">“How is this different from hiring someone offshore?”</div>
+                            <div class="self-end rounded-2xl rounded-br-sm bg-primary text-white p-4 text-lg max-w-[800px]">Offshore BDRs still need training, management, and quality control. Your AI agent works from day one and maintains consistent quality without any management overhead from you.</div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="self-start rounded-2xl rounded-bl-sm bg-secondary p-4 text-lg max-w-[800px]">“What about relationship building?”</div>
+                            <div class="self-end rounded-2xl rounded-br-sm bg-primary text-white p-4 text-lg max-w-[800px]">Your AI agent doesn't replace relationship building - it gets you in front of the right people faster. Instead of your sales team cold-calling 100 prospects to find 3 good ones, they're having strategic conversations with 25 qualified prospects who already have hiring needs.</div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="self-start rounded-2xl rounded-bl-sm bg-secondary p-4 text-lg max-w-[800px]">“What if our market is very niche/specialized?”</div>
+                            <div class="self-end rounded-2xl rounded-br-sm bg-primary text-white p-4 text-lg max-w-[800px]">That's actually better. Your agent quickly learns the specific companies, roles, and decision-makers in your niche. The more specialized you are, the more precise it becomes.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="final-cta" class="py-20 md:py-[120px]">
+                <div class="text-center" style="max-width: 1280px; margin: auto; padding: 0 1rem;">
+                    <h2 class="text-[42px] font-extrabold">Get Your AI Agent Before Your Competition</h2>
+                    <p class="mt-4 text-lg text-muted-foreground max-w-[70ch] mx-auto">
+                        Stop watching other industries transform with AI while recruitment stays stuck in the past. Your AI agent is ready to deploy immediately. No setup time, no training period, no learning curve.
+                    </p>
+                    <button class="mt-8 bg-cta text-cta-foreground hover:bg-cta/90 rounded-md h-[70px] w-full sm:w-[350px] text-[18px]">
+                        Deploy My AI Agent Now
+                    </button>
+                    <ul class="mt-6 grid sm:grid-cols-2 md:grid-cols-3 gap-3 max-w-[900px] mx-auto text-left">
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Be first in your market with AI</span></li>
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Working from day one</span></li>
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>90-day risk-free optimization period</span></li>
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>No billing until you're getting qualified meetings</span></li>
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Cancel anytime, no long-term contracts</span></li>
+                        <li class="flex items-start gap-2"><span class="mt-1 text-success">✅</span> <span>Professional, predictable pipeline</span></li>
+                    </ul>
+                    <p class="mt-8 font-semibold">“The agencies with AI agents will eat the lunch of agencies still doing things the old way.”</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer class="border-t mt-24">
+        <div style="max-width: 1280px; margin: auto; padding: 0 1rem;" class="py-10 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10 justify-between">
+            <div class="flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-accent"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <p class="text-sm">90-day risk-free optimization • No billing until qualified meetings</p>
+            </div>
+            <p class="text-sm text-muted-foreground">© 2025 SignalsAPI. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        function scrollToFinalCta() {
+            document.getElementById('final-cta').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('hero-cta-btn').addEventListener('click', scrollToFinalCta);
+        document.getElementById('pricing-cta-btn').addEventListener('click', scrollToFinalCta);
+        document.getElementById('header-cta-btn').addEventListener('click', scrollToFinalCta);
+        document.getElementById('mobile-header-cta-btn').addEventListener('click', scrollToFinalCta);
+
+        document.querySelectorAll('#mobile-menu a, #mobile-menu button').forEach(el => {
+            el.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+    <section class="fixed top-0 z-50 flex flex-col-reverse p-4 sm:bottom-auto sm:right-0 sm:top-0 sm:flex-col md:max-w-[420px]">
+    </section>
+    <section class="fixed bottom-0 right-0 z-50 flex w-full flex-col-reverse p-4 sm:flex-col md:max-w-[420px]">
+    </section>
+</body>
+</html>
